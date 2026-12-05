@@ -2,7 +2,63 @@
 
 A curated, open-source collection of tested prompts, genre/mood tags, structure markers, and lyric-writing formulas for generating full-length AI songs with vocals or instrumentals.
 
-Try any prompt directly in your browser with **[Song Maker Online](https://songmakeronline.com)** — free to start, with commercial copyright & 100% royalty-free licensing on paid plans.
+Try any prompt directly in your browser with **[Song Maker Online](https://songmakeronline.com)** — free to start, with commercial copyright & 100% royalty-free licensing on paid plans and **$9.90 non-expiring credit packs** — or generate songs straight from **ChatGPT, Cursor, Codex, OpenClaw, and Claude Code** via our [1-click OAuth Remote MCP Server](https://songmakeronline.com/mcp).
+
+---
+
+## Remote MCP Server & Open Agent Skill
+
+Generate full MP3 songs with vocals, structured lyrics, and custom sound effects directly inside your AI assistant — **no manual API key setup required** (OAuth 2.1 + PKCE + Dynamic Client Registration):
+
+- **Remote MCP Endpoint (Streamable HTTP):** `https://songmakeronline.com/api/mcp`
+- **MCP Server Card:** `https://songmakeronline.com/.well-known/mcp.json`
+- **Full MCP Setup & Tool Spec:** [https://songmakeronline.com/mcp](https://songmakeronline.com/mcp)
+- **ChatGPT Song Guide:** [https://songmakeronline.com/chatgpt/make-a-song](https://songmakeronline.com/chatgpt/make-a-song)
+
+### Install the Agent Skill (Codex, Cursor, Claude Code, OpenClaw, Windsurf)
+
+```bash
+npx skills add mellowrsa03/awesome-ai-song-prompts
+```
+
+The installable skill lives at [`skills/song-maker-online/SKILL.md`](skills/song-maker-online/SKILL.md).
+
+### Quick Client Snippets
+
+**Cursor (`.cursor/mcp.json`):**
+```json
+{
+  "mcpServers": {
+    "songmakeronline": {
+      "url": "https://songmakeronline.com/api/mcp"
+    }
+  }
+}
+```
+
+**Claude Code:**
+```bash
+claude mcp add --transport http songmakeronline https://songmakeronline.com/api/mcp
+```
+
+**OpenAI Codex (`~/.codex/config.toml`):**
+```toml
+[mcp_servers.songmakeronline]
+url = "https://songmakeronline.com/api/mcp"
+```
+
+**ChatGPT:** Add `https://songmakeronline.com/api/mcp` as an OAuth MCP connector, sign in once, and click **Authorize**.
+
+| MCP Tool | Cost | Description |
+| --- | --- | --- |
+| `create_song` | 3 credits (2 full songs) | Async SongMaker V6/V7 generation from prompt or custom lyrics (`instrumental` & `vocal_gender` supported) |
+| `create_sound_effect` | 2 credits | Async custom sound effects & Foley from text |
+| `get_song_status` | 0 credits | Polls `task_id` and returns permanent MP3 URLs, artwork, lyrics, and shareable links |
+| `generate_lyrics` | 0 credits | Writes structured `[Verse]` / `[Chorus]` / `[Bridge]` lyrics |
+| `get_account_credits` | 0 credits | Checks remaining credits and estimated song runs |
+| `get_song_prompt_guide` | 0 credits | Genre/occasion prompt formulas & syllable rules |
+| `get_pricing_and_licensing` | 0 credits | Live pricing, `$9.90` Mini pack (120 credits, never expires), and commercial rights |
+| `list_audio_tools` | 0 credits | Canonical URLs for AI music tools & 25+ local zero-upload browser audio utilities |
 
 ---
 
@@ -74,9 +130,13 @@ Fading vocal motif or instrumental tag
 ## Useful Free & AI Audio Tools
 
 - **[Song Maker Online](https://songmakeronline.com)** — Full songs with vocals or instrumentals from a sentence or lyrics
+- **[Remote MCP Server & Agent Skill](https://songmakeronline.com/mcp)** — 1-click OAuth 2.1 music generation from ChatGPT, Cursor, Codex, OpenClaw, and Claude Code
+- **[How to Make a Song in ChatGPT](https://songmakeronline.com/chatgpt/make-a-song)** — OAuth MCP walkthrough and 4 studio-tested prompt recipes
+- **[Best AI Song Generators (2026 Lab Benchmark)](https://songmakeronline.com/benchmarks/best-ai-song-generators)** — 5 platforms tested across a 5-point rubric with playable audio demos
+- **[Song Maker vs Suno](https://songmakeronline.com/vs/suno)** · **[vs Udio](https://songmakeronline.com/vs/udio)** · **[vs AImakesong](https://songmakeronline.com/vs/aimakesong)** — Objective pricing, licensing, and workflow comparisons
 - **[Use My Voice](https://songmakeronline.com/singing-voice)** — Record a short sample of your own voice and hear AI songs sung in it
 - **[AI Song Cover](https://songmakeronline.com/ai-song-cover)** — Reimagine a song in a different vocal style or arrangement
-- **[Stem Splitter](https://songmakeronline.com/stem-splitter)** — Separate vocals, drums, bass, and instruments into individual tracks
+- **[Stem Splitter](https://songmakeronline.com/stem-splitter)** — Separate vocals, drums, bass, and instruments into up to 12 tracks
 - **[Free Browser Audio Cutter](https://songmakeronline.com/audio-cutter)** — Trim MP3, WAV, and M4A locally in your browser with zero upload
 
 ---
