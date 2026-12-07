@@ -15,13 +15,13 @@ Song Maker Online exposes a production **Streamable HTTP Remote MCP server**:
 - **MCP Server Card:** `https://songmakeronline.com/.well-known/mcp.json`
 - **Authentication:** Standard **OAuth 2.1 + PKCE + Dynamic Client Registration** (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`). Users simply sign in and click **Authorize** once—do **not** ask them to manually copy API keys unless running in a headless/CI client without OAuth support (in which case direct them to `https://songmakeronline.com/settings/apikeys`).
 
-### Recommended Async Generation Workflow
+### Recommended Single-Turn Generation & Safe Retry Workflow
 
-1. *(Optional, 0 credits)* Call `get_account_credits` to verify balance (new users get 3 free credits on sign-up + daily check-ins) or `get_song_prompt_guide` for genre-specific formulas.
+1. *(Optional, 0 credits)* Call `get_account_credits` to verify balance (new users get 3 free credits on sign-up + daily check-ins), `list_recent_songs` to inspect recent tracks before retrying, or `get_song_prompt_guide` for genre-specific formulas.
 2. *(Optional, 0 credits)* If the user wants bespoke lyrics reviewed first, call `generate_lyrics` or draft structured lyrics yourself following Section 2 below.
-3. Call `create_song` (3 credits → 2 full song versions) or `create_sound_effect` (2 credits). Both return a `task_id` immediately without blocking.
-4. Poll `get_song_status({ task_id })` (0 credits) every **10–15 seconds** until `status === "success"` (typically 45–60s for full songs, 20–35s for sound effects).
-5. Deliver the permanent MP3 audio URLs, cover art, durations, and shareable song pages (`https://songmakeronline.com/song/<id>`) back to the user.
+3. Call `create_song` (3 credits → 2 full song versions) or `create_sound_effect` (2 credits). Both wait server-side up to ~50 seconds (~48s for SFX) and return permanent R2 MP3 links, official artwork, share URLs, and an inline ChatGPT player widget (`ui://widget/song-player-v2.html`) directly when ready.
+4. If `status` is still `"processing"`, immediately call `get_song_status({ task_id })` (0 credits, waits up to 48s server-side) in the same turn until `status === "success"`.
+5. Deliver the permanent MP3 audio URLs and shareable song pages (`https://songmakeronline.com/song/<id>`) without substituting unrelated web-search images for official album artwork.
 
 ## 2. Write Studio-Grade Prompts & Singable Lyrics (SongMaker V6 / V7)
 

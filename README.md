@@ -1,5 +1,7 @@
 # Awesome AI Song Prompts
 
+[![Song Maker Online MCP connector](https://glama.ai/mcp/connectors/io.github.mellowrsa03/song-maker-online/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.mellowrsa03/song-maker-online)
+
 A curated, open-source collection of tested prompts, genre/mood tags, structure markers, and lyric-writing formulas for generating full-length AI songs with vocals or instrumentals.
 
 Try any prompt directly in your browser with **[Song Maker Online](https://songmakeronline.com)** — free to start, with commercial copyright & 100% royalty-free licensing on paid plans and **$9.90 non-expiring credit packs** — or generate songs straight from **ChatGPT, Cursor, Codex, OpenClaw, and Claude Code** via our [1-click OAuth Remote MCP Server](https://songmakeronline.com/mcp).

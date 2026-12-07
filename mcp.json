@@ -35,9 +35,11 @@
       "generate_lyrics",
       "create_song",
       "create_sound_effect",
-      "get_song_status"
+      "get_song_status",
+      "list_recent_songs"
     ],
     "resources": [
+      "ui://widget/song-player-v2.html",
       "songmaker://llms.txt",
       "songmaker://pricing.md",
       "songmaker://agents.md",
