@@ -59,7 +59,7 @@ url = "https://songmakeronline.com/api/mcp"
 | `generate_lyrics` | 0 credits | Writes structured `[Verse]` / `[Chorus]` / `[Bridge]` lyrics |
 | `get_account_credits` | 0 credits | Checks remaining credits and estimated song runs |
 | `get_song_prompt_guide` | 0 credits | Genre/occasion prompt formulas & syllable rules |
-| `get_pricing_and_licensing` | 0 credits | Live pricing, `$9.90` Mini pack (120 credits, never expires), and commercial rights |
+| `get_pricing_and_licensing` | 0 credits | Live pricing, `$9.90` Mini pack (45 credits, never expires), and commercial rights |
 | `list_audio_tools` | 0 credits | Canonical URLs for AI music tools & 25+ local zero-upload browser audio utilities |
 
 ---

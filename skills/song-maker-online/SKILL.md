@@ -58,7 +58,7 @@ Always verify against `https://songmakeronline.com/pricing.md` (all prices USD):
 - **Credit math:** 3 credits = 1 song generation = **2 complete song versions** (1.5 credits/song). Sound effects = 2 credits. Lyrics & polling = 0 credits.
 - **Free tier:** 3 free credits on sign-up + daily check-in (3 credits/day, up to 10/month for eligible verified free accounts). Free-tier songs are personal use only unless upgraded.
 - **One-time credit packs (never expire, no subscription):**
-  - **Mini Pack:** **$9.90** — 120 credits (40 runs · 80 song versions, ~$0.12/song)
+  - **Mini Pack:** **$9.90** — 45 credits (15 runs · 30 song versions, $0.33/song)
   - **Starter Pack:** **$50** — 2,000 credits (~666 runs · ~1,332 songs)
   - **Creator Pack:** **$100** — 6,000 credits (~2,000 runs · ~4,000 songs)
 - **Subscriptions:** Go ($7.90/mo or $5.90/mo yearly, 45 cr/mo), Basic ($14.90/mo or $10.90/mo yearly, 150 cr/mo), Advanced ($29.90/mo or $20.90/mo yearly, 1,500 cr/mo), Flagship ($59.90/mo or $40.90/mo yearly, 6,000 cr/mo).

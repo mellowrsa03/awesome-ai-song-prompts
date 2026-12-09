@@ -53,7 +53,7 @@
   },
   "pricing": {
     "freeTier": "3 free credits on sign-up (1 generation = 2 full songs) plus 3 credits/day check-in (up to 10/month)",
-    "creditPacks": "Non-expiring one-time credit packs starting at $9.90 (120 credits = 40 generations / 80 songs)",
+    "creditPacks": "Non-expiring one-time credit packs starting at $9.90 (45 credits = 15 generations / 30 songs)",
     "subscriptions": "Monthly plans from $7.90/mo or yearly from $5.90/mo",
     "commercialLicense": "100% royalty-free commercial license included with every paid plan and credit pack"
   },
